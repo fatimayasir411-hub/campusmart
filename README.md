@@ -3,7 +3,7 @@
 Multi-vendor campus marketplace (COMSATS AWT CSC337 semester project).
 Next.js 16 App Router, strict TypeScript, Tailwind, PostgreSQL + Prisma 7, Zod, own auth (bcrypt + JWT cookie), Vitest, Playwright.
 
-Deployed URL: _add after deploying_
+Deployed URL: https://campusmart-beta-liard.vercel.app
 
 ## Setup
 
@@ -45,6 +45,14 @@ Sellers register as a student, a student society or an outside seller. New shops
 | `npm run concurrency` | 20 parallel checkouts on stock 5 with the real checkout code, proves no overselling (cleans up after itself) |
 | `npm run analyze` | Turbopack bundle analyzer |
 | `psql "$DATABASE_URL" -f scripts/explain.sql` | EXPLAIN ANALYZE for the 3 slow queries |
+
+## Deploying (Vercel)
+
+The project is deployed on Vercel with a free Prisma Postgres database (Vercel Storage), which sets `DATABASE_URL`. Add `AUTH_SECRET`, `REVALIDATE_SECRET` and `NEXT_PUBLIC_SITE_URL` in Project Settings, Environment Variables.
+
+Vercel runs `npm run vercel-build`: it downloads the product photos, runs `prisma migrate deploy`, seeds only when `SEED_ON_DEPLOY=1` (set it for the first deploy only, because the seed empties every table), then `next build`. Every push to `main` deploys again.
+
+Known limit: vendor image uploads are saved to the server's local `uploads/` folder, which Vercel does not keep between deploys. A real version would use blob storage (for example Vercel Blob).
 
 ## Where things are
 
