@@ -7,7 +7,7 @@ Deployed URL: https://campusmart-beta-liard.vercel.app
 
 ## Setup
 
-Requirements: Node.js 20.19+ and PostgreSQL 16 (local install, `docker compose up -d`, Neon or Supabase).
+Requirements: Node.js 20.19+ and PostgreSQL 16 (local install, Neon, Supabase or Prisma Postgres).
 
 ```bash
 npm install                 # also runs "prisma generate"
