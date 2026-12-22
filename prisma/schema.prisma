@@ -1,0 +1,186 @@
+// CampusMart database. All money is stored in cents (Int).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  BUYER
+  VENDOR
+  ADMIN
+}
+
+enum VendorStatus {
+  PENDING
+  APPROVED
+  SUSPENDED
+}
+
+enum SellerType {
+  STUDENT
+  SOCIETY
+  OUTSIDE
+}
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  MOBILE_WALLET
+  CASH_ON_PICKUP
+}
+
+enum OrderStatus {
+  RESERVED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           Int            @id @default(autoincrement())
+  name         String
+  email        String         @unique
+  passwordHash String
+  role         Role           @default(BUYER)
+  createdAt    DateTime       @default(now())
+  vendor       Vendor?
+  orders       Order[]
+  reviews      Review[]
+  wishlist     WishlistItem[]
+
+  @@map("users")
+}
+
+model Vendor {
+  id          Int       @id @default(autoincrement())
+  name        String
+  slug        String    @unique
+  description String
+  status      VendorStatus @default(PENDING) // admin approves new vendors
+  sellerType  SellerType   @default(STUDENT)
+  studentId   String? // required for students and societies
+  department  String?
+  phone       String?
+  userId      Int       @unique
+  user        User      @relation(fields: [userId], references: [id])
+  products    Product[]
+
+  @@map("vendors")
+}
+
+model Category {
+  id       Int        @id @default(autoincrement())
+  name     String
+  slug     String     @unique
+  path     String     @unique // e.g. "electronics/laptops"
+  parentId Int?
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryTree")
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          Int            @id @default(autoincrement())
+  title       String
+  description String
+  priceCents  Int
+  stock       Int
+  status      ProductStatus  @default(PUBLISHED)
+  vendorId    Int
+  categoryId  Int
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @default(now()) @updatedAt
+  vendor      Vendor         @relation(fields: [vendorId], references: [id])
+  category    Category       @relation(fields: [categoryId], references: [id])
+  images      ProductImage[]
+  orderItems  OrderItem[]
+  reviews     Review[]
+  wishlist    WishlistItem[]
+
+  @@index([categoryId, priceCents])
+  @@index([priceCents, id]) // keyset pagination when sorted by price
+  @@index([vendorId])
+  @@index([createdAt, id])
+  @@map("products")
+}
+
+model ProductImage {
+  id        Int     @id @default(autoincrement())
+  url       String
+  position  Int     @default(0)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@map("product_images")
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  userId     Int
+  status     OrderStatus @default(RESERVED)
+  totalCents Int
+  // Details from the checkout form (empty on older orders)
+  fullName      String?
+  phone         String?
+  location      String?
+  address       String?
+  note          String?
+  paymentMethod PaymentMethod?
+  createdAt  DateTime    @default(now())
+  user       User        @relation(fields: [userId], references: [id])
+  items      OrderItem[]
+
+  @@index([userId, createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id         Int     @id @default(autoincrement())
+  orderId    Int
+  productId  Int
+  quantity   Int
+  priceCents Int
+  order      Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  rating    Int
+  comment   String
+  userId    Int
+  productId Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([productId])
+  @@map("reviews")
+}
+
+model WishlistItem {
+  userId    Int
+  productId Int
+  user      User    @relation(fields: [userId], references: [id])
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+  @@map("wishlist_items")
+}

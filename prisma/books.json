@@ -1,0 +1,110 @@
+[
+ {
+  "title": "Second-hand Calculus Textbook",
+  "description": "Thomas' Calculus, 14th edition. Light highlighting, all pages intact.",
+  "priceCents": 250000,
+  "category": "textbooks",
+  "images": [
+   "/books/book-1.png"
+  ]
+ },
+ {
+  "title": "Linear Algebra and Its Applications",
+  "description": "David C. Lay, used for MTH231. Good condition.",
+  "priceCents": 220000,
+  "category": "textbooks",
+  "images": [
+   "/books/book-2.png"
+  ]
+ },
+ {
+  "title": "Introduction to Algorithms (CLRS)",
+  "description": "Classic algorithms book, hardcover, used.",
+  "priceCents": 450000,
+  "category": "textbooks",
+  "images": [
+   "/books/book-3.png"
+  ]
+ },
+ {
+  "title": "Physics for Scientists and Engineers",
+  "description": "Serway and Jewett. Second-hand, minor wear.",
+  "priceCents": 300000,
+  "category": "textbooks",
+  "images": [
+   "/books/book-4.png"
+  ]
+ },
+ {
+  "title": "Engineering Mechanics: Statics",
+  "description": "Hibbeler, for mechanics courses. Used.",
+  "priceCents": 280000,
+  "category": "mechanics",
+  "images": [
+   "/books/book-5.png"
+  ]
+ },
+ {
+  "title": "Database System Concepts",
+  "description": "Silberschatz, 7th edition, second-hand.",
+  "priceCents": 260000,
+  "category": "textbooks",
+  "images": [
+   "/books/book-6.png"
+  ]
+ },
+ {
+  "title": "Web Technologies Handwritten Notes",
+  "description": "Complete AWT notes with diagrams, scanned and printed.",
+  "priceCents": 60000,
+  "category": "notes",
+  "images": [
+   "/books/book-7.png"
+  ]
+ },
+ {
+  "title": "Discrete Maths Past Papers",
+  "description": "Solved past papers for the last five years.",
+  "priceCents": 40000,
+  "category": "notes",
+  "images": [
+   "/books/book-8.png"
+  ]
+ },
+ {
+  "title": "OOP in Java Lab Manual",
+  "description": "All lab tasks solved, spiral bound.",
+  "priceCents": 50000,
+  "category": "notes",
+  "images": [
+   "/books/book-9.png"
+  ]
+ },
+ {
+  "title": "Atomic Habits",
+  "description": "James Clear. Like new.",
+  "priceCents": 150000,
+  "category": "novels",
+  "images": [
+   "/books/book-10.png"
+  ]
+ },
+ {
+  "title": "The Alchemist",
+  "description": "Paulo Coelho, paperback.",
+  "priceCents": 90000,
+  "category": "novels",
+  "images": [
+   "/books/book-11.png"
+  ]
+ },
+ {
+  "title": "Peer-e-Kamil",
+  "description": "Umera Ahmed, Urdu novel, good condition.",
+  "priceCents": 120000,
+  "category": "novels",
+  "images": [
+   "/books/book-12.png"
+  ]
+ }
+]

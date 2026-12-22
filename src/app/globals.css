@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Premium dark navy glass theme. Shared classes keep the page files short. */
+@theme {
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-inter);
+  /* "sky" is re-tuned to soft silver-blue accents that sit well on dark navy */
+  --color-sky-200: #dfe7fb;
+  --color-sky-300: #b9c9f0;
+  --color-sky-400: #91a9e3;
+  --color-sky-500: #3b5bb5;
+  --color-navy-950: #030a1c;
+  --color-navy-900: #071330;
+  --color-navy-800: #0c1d45;
+  --color-navy-700: #14295f;
+  --color-navy-600: #1e3a8a;
+}
+
+html {
+  background-color: #030a1c;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 0%, rgb(30 58 138 / 0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 35% at 90% 25%, rgb(20 41 95 / 0.45) 0%, transparent 70%),
+    linear-gradient(170deg, #030a1c 0%, #061127 45%, #0a1a3f 100%) #030a1c;
+}
+
+/* "glass" is a custom utility so other classes can reuse it with @apply */
+@utility glass {
+  @apply rounded-2xl border border-white/[0.08] bg-navy-800/40 shadow-2xl shadow-black/40 backdrop-blur-xl;
+}
+
+@layer components {
+  .card { @apply glass p-5; }
+  .btn { @apply inline-block rounded-full border border-sky-300/25 bg-gradient-to-b from-navy-600 to-navy-700 px-5 py-2 text-center font-semibold tracking-wide text-white shadow-lg shadow-black/40 transition hover:border-sky-300/50 hover:brightness-125 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300; }
+  .btn-ghost { @apply inline-block rounded-full border border-white/15 bg-white/[0.04] px-5 py-2 text-center font-semibold text-slate-100 backdrop-blur transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300; }
+  .input { @apply w-full rounded-xl border border-white/10 bg-navy-950/50 px-3 py-2 text-white placeholder:text-slate-500 focus:border-sky-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/40; }
+  .input option { @apply bg-navy-900 text-white; }
+  .grid-cards { @apply grid grid-cols-2 gap-4 md:grid-cols-4; }
+  .skeleton { @apply animate-pulse rounded-2xl bg-white/[0.06]; }
+  .muted { @apply text-slate-400; }
+  .title { @apply font-display text-3xl font-bold tracking-tight text-white; }
+  .table-glass { @apply glass block w-full overflow-x-auto text-left md:table md:overflow-hidden; } /* phones: the table scrolls, not the page */
+  .table-glass th { @apply bg-navy-950/60 p-3 text-xs uppercase tracking-widest text-sky-300; }
+  .table-glass td { @apply border-t border-white/[0.06] p-3; }
+  .link { @apply text-sky-300 underline-offset-4 hover:underline; }
+}

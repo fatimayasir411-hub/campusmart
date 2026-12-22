@@ -1,0 +1,10 @@
+import next from "eslint-config-next";
+import ts from "eslint-config-next/typescript";
+
+const config = [
+  ...next,
+  ...ts,
+  { ignores: [".next/**", "node_modules/**", "src/generated/**", "playwright-report/**", "next-env.d.ts"] },
+];
+
+export default config;

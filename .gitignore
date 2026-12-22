@@ -1,0 +1,15 @@
+node_modules
+.next
+.env
+.env.local
+src/generated
+public/uploads
+test-results
+playwright-report
+*.tsbuildinfo
+next-env.d.ts
+/uploads
+public/products
+prisma/catalog.json
+report-evidence
+*.dump
